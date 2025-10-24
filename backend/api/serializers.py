@@ -6,3 +6,4 @@ class TransactionSerializer(serializers.ModelSerializer):
         model= Transaction
         fields = ["id" , "text" , "amount" , "created_at"]
         read_only_fields = ["id" , "created_at"]
+    

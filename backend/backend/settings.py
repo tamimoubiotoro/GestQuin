@@ -27,8 +27,28 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
 
     "api.apps.ApiConfig",
-    "rest_framework"
+    "rest_framework",
+    "stocks",
+    "factures",
+    "gestion_personnel",
+    "ventes",
+    "finances",
+    "relation_commercial",
+    "rest_framework_simplejwt",
 ]
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+}
+
+from datetime import timedelta
+
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
+}
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
